@@ -7,8 +7,8 @@ import (
 
 func main() {
 	conferenceName := "Go Conference"
-	const conferenceTickets = 50
-	remainingTickets := conferenceTickets
+	const conferenceTickets = 3
+	var remainingTickets uint = conferenceTickets
 	bookings := []string{}
 
 	fmt.Printf("Welcome to %v booking application!\n", conferenceName)
@@ -18,16 +18,22 @@ func main() {
 	for {
 		var firstName string
 		var lastName string
+		var userTickets uint
 
 		fmt.Printf("First name? ")
 		fmt.Scan(&firstName)
 		fmt.Printf("Last name? ")
 		fmt.Scan(&lastName)
+		fmt.Printf("How many tickets? ")
+		fmt.Scan(&userTickets)
+
+		if userTickets > remainingTickets {
+			fmt.Printf("We only have %v tickets, so you can't book %v tickets.\n", remainingTickets, userTickets)
+			continue
+		}
 
 		bookings = append(bookings, firstName+" "+lastName)
-		fmt.Println(bookings[0])
-		fmt.Println(len(bookings))
-		fmt.Printf("%T\n", bookings[0])
+		remainingTickets = remainingTickets - userTickets
 
 		firstNames := []string{}
 		fmt.Println("Bookings:")
@@ -38,6 +44,12 @@ func main() {
 			var firstName = names[0]
 			fmt.Printf("- %v\n", firstName)
 			firstNames = append(firstNames, firstName)
+		}
+		fmt.Println(remainingTickets, "tickets left.")
+
+		if remainingTickets == 0 {
+			fmt.Println("Our conference is booked. Come back next year!")
+			break
 		}
 	}
 }
