@@ -3,9 +3,9 @@ package main
 import "fmt"
 
 func main() {
-	var conferenceName = "Go Conference"
+	conferenceName := "Go Conference"
 	const conferenceTickets = 50
-	var remainingTickets = conferenceTickets
+	remainingTickets := conferenceTickets
 
 	fmt.Printf("Welcome to %v booking application!\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets, with %v tickets left.\n", conferenceTickets, remainingTickets)
@@ -13,9 +13,8 @@ func main() {
 
 	var userName string
 	var userTickets uint
-
-	userName = "Tom"
-	userTickets = 15
+	fmt.Println("Pointers:", &userName, &userTickets)
+	fmt.Scan(&userName)
+	fmt.Scan(&userTickets)
 	fmt.Printf("User %v booked %v tickets.\n", userName, userTickets)
-	fmt.Printf("Types: %T, %T, %T\n", conferenceName, conferenceTickets, remainingTickets)
 }
