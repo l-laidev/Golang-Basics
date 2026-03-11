@@ -7,14 +7,24 @@ func main() {
 	const conferenceTickets = 50
 	remainingTickets := conferenceTickets
 
+	// var bookings = [50]string{"A", "B", "C"}
+	// var bookings = [50]string{}
+	var bookings [50]string
+
 	fmt.Printf("Welcome to %v booking application!\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets, with %v tickets left.\n", conferenceTickets, remainingTickets)
 	fmt.Println("Get your tickets here to attend.")
 
-	var userName string
-	var userTickets uint
-	fmt.Println("Pointers:", &userName, &userTickets)
-	fmt.Scan(&userName)
-	fmt.Scan(&userTickets)
-	fmt.Printf("User %v booked %v tickets.\n", userName, userTickets)
+	var firstName string
+	var lastName string
+
+	fmt.Printf("First name? ")
+	fmt.Scan(&firstName)
+	fmt.Printf("Last name? ")
+	fmt.Scan(&lastName)
+
+	bookings[0] = firstName + " " + lastName
+	fmt.Println(bookings[0])
+	fmt.Println(len(bookings))
+	fmt.Printf("%T\n", bookings[0])
 }
