@@ -7,9 +7,7 @@ func main() {
 	const conferenceTickets = 50
 	remainingTickets := conferenceTickets
 
-	// var bookings = [50]string{"A", "B", "C"}
-	// var bookings = [50]string{}
-	var bookings [50]string
+	var bookings []string // not specifying size makes it a slice
 
 	fmt.Printf("Welcome to %v booking application!\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets, with %v tickets left.\n", conferenceTickets, remainingTickets)
@@ -23,7 +21,7 @@ func main() {
 	fmt.Printf("Last name? ")
 	fmt.Scan(&lastName)
 
-	bookings[0] = firstName + " " + lastName
+	bookings = append(bookings, firstName+" "+lastName)
 	fmt.Println(bookings[0])
 	fmt.Println(len(bookings))
 	fmt.Printf("%T\n", bookings[0])
