@@ -3,5 +3,11 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Print("Hello, world!\n")
+	var conferenceName = "Go Conference"
+	const conferenceTickets = 50
+	var remainingTickets = conferenceTickets
+
+	fmt.Println("Welcome to", conferenceName, "booking application!")
+	fmt.Println("We have a total of", conferenceTickets, "tickets, with", remainingTickets, "tickets left.")
+	fmt.Println("Get your tickets here to attend.")
 }
