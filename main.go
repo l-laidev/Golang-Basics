@@ -5,20 +5,22 @@ import (
 	"strings"
 )
 
-func main() {
-	conferenceName := "Go Conference"
-	const conferenceTickets = 3
-	var remainingTickets uint = conferenceTickets
-	bookings := []string{}
+var conferenceName string = "Go Conference"
+var bookings = []string{}
 
-	greetUsers(conferenceName, conferenceTickets, remainingTickets)
+const conferenceTickets = 3
+
+var remainingTickets uint = conferenceTickets
+
+func main() {
+	greetUsers()
 
 	for remainingTickets > 0 {
 		firstName, lastName, userTickets, email := readUser()
-		isNameValid, isEmailValid, isTicketsValid := validateInput(firstName, lastName, email, userTickets, remainingTickets)
+		isNameValid, isEmailValid, isTicketsValid := validateInput(firstName, lastName, email, userTickets)
 
 		if isNameValid && isEmailValid && isTicketsValid {
-			remainingTickets = bookTicket(bookings, firstName, lastName, userTickets, remainingTickets)
+			remainingTickets = bookTicket(firstName, lastName, userTickets)
 		} else {
 			if !isTicketsValid {
 				fmt.Printf("We only have %v tickets, so you can't book %v tickets.\n", remainingTickets, userTickets)
@@ -34,13 +36,13 @@ func main() {
 	fmt.Println("Our conference is booked. Come back next year!")
 }
 
-func greetUsers(conferenceName string, conferenceTickets int, remainingTickets uint) {
+func greetUsers() {
 	fmt.Printf("Welcome to %v booking application!\n", conferenceName)
 	fmt.Printf("We have a total of %v tickets, with %v tickets left.\n", conferenceTickets, remainingTickets)
 	fmt.Println("Get your tickets here to attend.")
 }
 
-func extractFirstNames(bookings []string) []string {
+func extractFirstNames() []string {
 	firstNames := []string{}
 
 	for _, booking := range bookings {
@@ -51,7 +53,7 @@ func extractFirstNames(bookings []string) []string {
 	return firstNames
 }
 
-func validateInput(firstName string, lastName string, email string, userTickets uint, remainingTickets uint) (bool, bool, bool) {
+func validateInput(firstName string, lastName string, email string, userTickets uint) (bool, bool, bool) {
 	var isNameValid bool = len(firstName) >= 3 && len(lastName) >= 3
 	isEmailValid := strings.Contains(email, "@")
 	isTicketsValid := userTickets > 0 && userTickets <= remainingTickets
@@ -77,11 +79,11 @@ func readUser() (string, string, uint, string) {
 	return firstName, lastName, userTickets, email
 }
 
-func bookTicket(bookings []string, firstName string, lastName string, userTickets uint, remainingTickets uint) uint {
+func bookTicket(firstName string, lastName string, userTickets uint) uint {
 	bookings = append(bookings, firstName+" "+lastName)
 	remainingTickets = remainingTickets - userTickets
 
-	fmt.Println("Bookings:", extractFirstNames(bookings))
+	fmt.Println("Bookings:", extractFirstNames())
 	fmt.Println(remainingTickets, "tickets left.")
 
 	return remainingTickets
