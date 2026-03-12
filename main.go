@@ -3,6 +3,8 @@ package main
 import (
 	"booking-app/helper" // explicitly tell this is our module's package, not a built-in one
 	"fmt"
+	"sync"
+	"time"
 )
 
 var conferenceName string = "Go Conference"
@@ -21,6 +23,8 @@ type UserData struct {
 	userTickets uint
 }
 
+var wg = sync.WaitGroup{}
+
 func main() {
 	greetUsers()
 
@@ -29,7 +33,12 @@ func main() {
 		isNameValid, isEmailValid, isTicketsValid := helper.ValidateInput(firstName, lastName, email, userTickets, remainingTickets)
 
 		if isNameValid && isEmailValid && isTicketsValid {
-			remainingTickets = bookTicket(firstName, lastName, email, userTickets)
+			var userData UserData
+			remainingTickets, userData = bookTicket(firstName, lastName, email, userTickets)
+
+			wg.Add(1)
+			go sendTicket(userData)
+
 		} else {
 			if !isTicketsValid {
 				fmt.Printf("We only have %v tickets, so you can't book %v tickets.\n", remainingTickets, userTickets)
@@ -43,6 +52,7 @@ func main() {
 	}
 
 	fmt.Println("Our conference is booked. Come back next year!")
+	wg.Wait()
 }
 
 func greetUsers() {
@@ -79,7 +89,7 @@ func readUser() (string, string, uint, string) {
 	return firstName, lastName, userTickets, email
 }
 
-func bookTicket(firstName string, lastName string, email string, userTickets uint) uint {
+func bookTicket(firstName string, lastName string, email string, userTickets uint) (uint, UserData) {
 	// var userData = make(map[string]string)
 	// userData["firstName"] = firstName
 	// userData["lastName"] = lastName
@@ -100,5 +110,16 @@ func bookTicket(firstName string, lastName string, email string, userTickets uin
 	fmt.Println("Bookings By:", extractFirstNames())
 	fmt.Println(remainingTickets, "tickets left.")
 
-	return remainingTickets
+	return remainingTickets, userData
+}
+
+func sendTicket(userData UserData) {
+	time.Sleep(10 * time.Second)
+
+	var ticket = fmt.Sprintf("%v tickets for %v %v", userData.userTickets, userData.firstName, userData.lastName)
+	fmt.Println("###############")
+	fmt.Printf("Sending ticket:\n %v\n To: %v\n", ticket, userData.email)
+	fmt.Println("###############")
+
+	wg.Done()
 }
