@@ -3,15 +3,23 @@ package main
 import (
 	"booking-app/helper" // explicitly tell this is our module's package, not a built-in one
 	"fmt"
-	"strconv"
 )
 
 var conferenceName string = "Go Conference"
-var bookings = make([]map[string]string, 0) // initial size = 0
+var bookings = make([]UserData, 0) // initial size = 0
 
 const conferenceTickets = 3
 
 var remainingTickets uint = conferenceTickets
+
+// mixed data types
+// can also create a new type based on string, int, etc
+type UserData struct {
+	firstName   string
+	lastName    string
+	email       string
+	userTickets uint
+}
 
 func main() {
 	greetUsers()
@@ -47,7 +55,7 @@ func extractFirstNames() []string {
 	firstNames := []string{}
 
 	for _, booking := range bookings {
-		var firstName = booking["firstName"]
+		var firstName = booking.firstName
 		firstNames = append(firstNames, firstName)
 	}
 	return firstNames
@@ -72,11 +80,18 @@ func readUser() (string, string, uint, string) {
 }
 
 func bookTicket(firstName string, lastName string, email string, userTickets uint) uint {
-	var userData = make(map[string]string)
-	userData["firstName"] = firstName
-	userData["lastName"] = lastName
-	userData["userTickets"] = strconv.FormatUint(uint64(userTickets), 10) // all values must be of the same type
-	userData["email"] = email
+	// var userData = make(map[string]string)
+	// userData["firstName"] = firstName
+	// userData["lastName"] = lastName
+	// userData["userTickets"] = strconv.FormatUint(uint64(userTickets), 10) // all values must be of the same type
+	// userData["email"] = email
+
+	var userData = UserData{
+		firstName:   firstName,
+		lastName:    lastName,
+		userTickets: userTickets,
+		email:       email,
+	}
 
 	bookings = append(bookings, userData)
 	remainingTickets = remainingTickets - userTickets
