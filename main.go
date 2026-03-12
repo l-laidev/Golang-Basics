@@ -3,11 +3,11 @@ package main
 import (
 	"booking-app/helper" // explicitly tell this is our module's package, not a built-in one
 	"fmt"
-	"strings"
+	"strconv"
 )
 
 var conferenceName string = "Go Conference"
-var bookings = []string{}
+var bookings = make([]map[string]string, 0) // initial size = 0
 
 const conferenceTickets = 3
 
@@ -21,7 +21,7 @@ func main() {
 		isNameValid, isEmailValid, isTicketsValid := helper.ValidateInput(firstName, lastName, email, userTickets, remainingTickets)
 
 		if isNameValid && isEmailValid && isTicketsValid {
-			remainingTickets = bookTicket(firstName, lastName, userTickets)
+			remainingTickets = bookTicket(firstName, lastName, email, userTickets)
 		} else {
 			if !isTicketsValid {
 				fmt.Printf("We only have %v tickets, so you can't book %v tickets.\n", remainingTickets, userTickets)
@@ -47,8 +47,7 @@ func extractFirstNames() []string {
 	firstNames := []string{}
 
 	for _, booking := range bookings {
-		var names = strings.Fields(booking)
-		var firstName = names[0]
+		var firstName = booking["firstName"]
 		firstNames = append(firstNames, firstName)
 	}
 	return firstNames
@@ -72,11 +71,18 @@ func readUser() (string, string, uint, string) {
 	return firstName, lastName, userTickets, email
 }
 
-func bookTicket(firstName string, lastName string, userTickets uint) uint {
-	bookings = append(bookings, firstName+" "+lastName)
+func bookTicket(firstName string, lastName string, email string, userTickets uint) uint {
+	var userData = make(map[string]string)
+	userData["firstName"] = firstName
+	userData["lastName"] = lastName
+	userData["userTickets"] = strconv.FormatUint(uint64(userTickets), 10) // all values must be of the same type
+	userData["email"] = email
+
+	bookings = append(bookings, userData)
 	remainingTickets = remainingTickets - userTickets
 
-	fmt.Println("Bookings:", extractFirstNames())
+	fmt.Printf("List of Bookings: %v\n", bookings)
+	fmt.Println("Bookings By:", extractFirstNames())
 	fmt.Println(remainingTickets, "tickets left.")
 
 	return remainingTickets
