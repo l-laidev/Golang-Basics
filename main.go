@@ -1,6 +1,7 @@
 package main
 
 import (
+	"booking-app/helper" // explicitly tell this is our module's package, not a built-in one
 	"fmt"
 	"strings"
 )
@@ -17,7 +18,7 @@ func main() {
 
 	for remainingTickets > 0 {
 		firstName, lastName, userTickets, email := readUser()
-		isNameValid, isEmailValid, isTicketsValid := validateInput(firstName, lastName, email, userTickets)
+		isNameValid, isEmailValid, isTicketsValid := helper.ValidateInput(firstName, lastName, email, userTickets, remainingTickets)
 
 		if isNameValid && isEmailValid && isTicketsValid {
 			remainingTickets = bookTicket(firstName, lastName, userTickets)
@@ -51,14 +52,6 @@ func extractFirstNames() []string {
 		firstNames = append(firstNames, firstName)
 	}
 	return firstNames
-}
-
-func validateInput(firstName string, lastName string, email string, userTickets uint) (bool, bool, bool) {
-	var isNameValid bool = len(firstName) >= 3 && len(lastName) >= 3
-	isEmailValid := strings.Contains(email, "@")
-	isTicketsValid := userTickets > 0 && userTickets <= remainingTickets
-
-	return isNameValid, isEmailValid, isTicketsValid
 }
 
 func readUser() (string, string, uint, string) {
